@@ -36,7 +36,7 @@ public class PersonServiceDefault implements PersonService {
 
         personRedisTemplate.boundValueOps(person.getId().toString()).set(person);
         personRedisTemplate.boundSetOps(cacheProperties.getWriteBackKey()).add(person);
-        LOGGER.info("Person cached (key={}, value={})", person.getId(), person);
+        LOGGER.info("Person cached in create (key={}, value={})", person.getId(), person);
 
         return person;
     }
@@ -56,7 +56,7 @@ public class PersonServiceDefault implements PersonService {
             final var person = personNotCached.get();
             personRedisTemplate.boundValueOps(person.getId().toString()).set(person);
             personRedisTemplate.boundSetOps(cacheProperties.getWriteBackKey()).add(person);
-            LOGGER.info("Person cached (key={}, value={})", personId, person);
+            LOGGER.info("Person cached in findOne (key={}, value={})", personId, person);
 
             return person;
         }

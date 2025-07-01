@@ -33,9 +33,8 @@ public class PersonController {
     public ResponseEntity<PersonRequest> createPerson(@Valid @RequestBody PersonRequest request,
                                                       UriComponentsBuilder uriComponentsBuilder) {
         final var person = personService.create(
-                request.getName(),
-                request.getAge()
-        );
+                request.name(),
+                request.age());
 
         final var personUri = uriComponentsBuilder.path("/{id}")
                 .build(person.getId());
@@ -48,11 +47,10 @@ public class PersonController {
     public ResponseEntity<PersonResponse> findOnePerson(@PathVariable UUID personId) {
         final var person = personService.findOne(personId);
 
-        final var personResponse = PersonResponse.builder()
-                .id(person.getId())
-                .name(person.getName())
-                .age(person.getAge())
-                .build();
+        final var personResponse = new PersonResponse(
+                person.getId(),
+                person.getName(),
+                person.getAge());
 
         return ResponseEntity.status(HttpStatusCode.valueOf(200))
                 .body(personResponse);
