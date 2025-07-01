@@ -130,11 +130,11 @@ class ApplicationTest {
                 .exchange()
                 .expectStatus().isEqualTo(HttpStatus.NOT_FOUND)
                 .expectBody()
-                .jsonPath("$.type").value(Matchers.equalTo("about:blank"), String.class)
-                .jsonPath("$.title").value(Matchers.equalTo("Person not found by ID"), String.class)
-                .jsonPath("$.status").value(Matchers.equalTo(404), Integer.class)
-                .jsonPath("$.detail").value(Matchers.equalTo("No person with ID " + randomPersonId + " exists"), String.class)
-                .jsonPath("$.instance").value(Matchers.equalTo("/people/" + randomPersonId), String.class);
+                .jsonPath("$.type").value(String.class, Matchers.equalTo("about:blank"))
+                .jsonPath("$.title").value(String.class, Matchers.equalTo("Person not found by ID"))
+                .jsonPath("$.status").value(Integer.class, Matchers.equalTo(404))
+                .jsonPath("$.detail").value(String.class, Matchers.equalTo("No person with ID " + randomPersonId + " exists"))
+                .jsonPath("$.instance").value(String.class, Matchers.equalTo("/people/" + randomPersonId));
     }
 
     @ParameterizedTest
