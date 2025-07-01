@@ -29,8 +29,8 @@ Write Back Strategy write execution flow:
 
 ```mermaid
 flowchart TB
-    A[POST /people\n]
-    B[Cache person\nwith ID 1]
+    A[POST /people]
+    B[Cache person <br> with ID 1]
     C[Location /people/1]
     
     A --> B --> C
@@ -40,10 +40,10 @@ Write Back Strategy scheduler execution flow:
 
 ```mermaid
 flowchart TB
-    A[1. Read N\npeople\ncached]
-    B{2. Found\npeople\ncached?}
-    B --> |Yes| C[Persist\npeople\ncached] --> D
-    B --> |No| D[Wait M\nmilliseconds] --> A
+    A[1. Read N <br> people <br> cached]
+    B{2. Found <br> people <br> cached?}
+    B --> |Yes| C[Persist <br> people <br> cached] --> D
+    B --> |No| D[Wait M <br> milliseconds] --> A
     
     A --> B
 ```
@@ -52,10 +52,10 @@ Write Back Strategy read execution flow:
 
 ```mermaid
 flowchart TB
-    A[GET /people/1] --> B{is person\nwith ID 1\ncached?}
-    B --> |Yes| C[Return the\nPerson]
-    B --> |No| D{is person\nwith ID 1\npersisted? }
-    D --> |Yes| E[Cache person\nwith ID 1] --> F[Return the\nPerson]
+    A[GET /people/1] --> B{is person <br> with ID 1 <br> cached?}
+    B --> |Yes| C[Return the <br> Person]
+    B --> |No| D{is person <br> with ID 1 <br> persisted? }
+    D --> |Yes| E[Cache person <br> with ID 1] --> F[Return the <br> Person]
     D --> |No| G[Return Error]
 ```
 
